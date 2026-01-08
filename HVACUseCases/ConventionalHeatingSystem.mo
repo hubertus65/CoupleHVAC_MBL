@@ -75,7 +75,7 @@ model ConventionalHeatingSystem
   inner .HVACLib.Basics.Globals globals(T_amb=ambientTemperature_degC.y[1] + 273.15) annotation (Placement(transformation(extent={{-218,116},{-198,136}})));
   //inner .HVACLib.Basics.EnergyStatisticsModel.EnergyStats energyStats annotation (
   //  Placement(visible = true, transformation(origin = {-178, 126}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
-    inner .HVACUseCases.EnergyStats energyStats2(Esample = 3600.0) annotation(Placement(transformation(extent = {{-164,116},{-144,136}},origin = {0,0},rotation = 0)));
+    inner .HVACAddOn.EnergyStats energyStats(Esample = 3600.0) annotation(Placement(transformation(extent = {{-178.0,116.0},{-158.0,136.0}},origin = {0.0,0.0},rotation = 0.0)));
 equation
   connect(boilerOutletTemperature.y, boiler.T_target_input) annotation (Line(points={{119,-66},{102,-66},{102,-134},{-160,-134},{-160,-9.6},{-135.8,-9.6}},
                                                                                                                                color={0,0,127},

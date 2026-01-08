@@ -197,13 +197,11 @@ model AirHandlingUnit
     u_s_const=0.013)
                  annotation (Placement(transformation(extent={{-238,-110},{-218,-90}})));
   .HVACLib.Components.Sensors.Air.SensorAir_x returnHumiditySensor annotation (Placement(transformation(extent={{84,122},{72,138}})));
-  inner .HVACLib.Basics.EnergyStatisticsModel.EnergyStats energyStats annotation (
-    Placement(visible = true, transformation(origin = {-252, 200}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
-  .Modelica.Blocks.Math.UnitConversions.From_degC from_degC
-    annotation (Placement(transformation(extent={{274,40},{254,60}})));
   inner .Modelica.Fluid.System system annotation(
     Placement(transformation(origin = {262, 194}, extent = {{-10, -10}, {10, 10}})));
-    inner .HVACUseCases.EnergyStats energyStats2(Esample = 1800.0) annotation(Placement(transformation(extent = {{-232,192},{-212,212}},origin = {0,0},rotation = 0)));
+    inner .HVACAddOn.EnergyStats energyStats2(Esample = 1800.0) annotation(Placement(transformation(extent = {{-232,192},{-212,212}},origin = {0,0},rotation = 0)));
+  Modelica.Blocks.Math.UnitConversions.From_degC from_degC
+    annotation (Placement(transformation(extent={{274,40},{254,60}})));    
 equation
   connect(reHeatingCoil.airFlowPort_in,airConditioningUnit. flowPort_out_a) annotation (Line(
       points={{40,40},{10,40}},

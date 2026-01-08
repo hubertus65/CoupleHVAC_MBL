@@ -272,7 +272,7 @@ model AbuDhabiOneYearPV
     multiplier=1/1000) annotation (Placement(transformation(extent={{-216,-106},{-196,-86}})));
   .HVACLib.Basics.Blocks.Visualization.RealValueScaled EER_2(use_numberPort=false, number=recooler2.summary.EER)
     annotation (Placement(transformation(extent={{-196,-106},{-176,-86}})));
-  inner .HVACLib.Basics.EnergyStatisticsModel.EnergyStats energyStats annotation(
+  inner .HVACAddOn.EnergyStats energyStats annotation(
     Placement(transformation(origin = {236, 98}, extent = {{-10, -10}, {10, 10}})));
 equation
   connect(iTLoad.P_el_IT,expr_Q_flow_ITLoad. y)

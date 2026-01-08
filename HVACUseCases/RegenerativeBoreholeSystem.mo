@@ -901,7 +901,7 @@ end Summary;
   .Modelica.Blocks.Logical.GreaterThreshold and3[2] annotation (Placement(transformation(extent={{442,90},{422,110}})));
   .Modelica.Blocks.Logical.And and4 annotation (Placement(transformation(extent={{404,40},{384,60}})));
   .Modelica.Blocks.Logical.GreaterThreshold and5[2] annotation (Placement(transformation(extent={{442,40},{422,60}})));
-  inner .HVACLib.Basics.EnergyStatisticsModel.EnergyStats energyStats
+  inner .HVACAddOn.EnergyStats energyStats
     annotation (Placement(transformation(extent={{-552,338},{-532,358}})));
   .HVACLib.Components.Geothermal.BoreholeHXDoubleU         borehole_BP4(
     n_layers=5,

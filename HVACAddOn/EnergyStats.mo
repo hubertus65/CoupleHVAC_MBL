@@ -1,7 +1,6 @@
-within HVACUseCases;
+within HVACAddOn;
 
 model EnergyStats
-import Modelica;
   extends .HVACLib.Fundamentals.Icons.Models.EnergyStatistics.EnergyStats;
 
   /* ______ Calculation of primary energy and CO2 emission for gas ______ */
@@ -54,20 +53,20 @@ import Modelica;
 
   parameter Real Esample = 3600.0 "Intervall time for energy usage chunks. Default: 1 hour";
 
-  discrete Modelica.Units.SI.Energy E_el_consumed_last_sample(start = 0.0) "Electricity consumption for previous intervall" annotation(HideResult); 
-  discrete Modelica.Units.SI.Energy E_el_consumed_kW_chunk(start = 0.0) "Electricity consumption for previous interval in kWh"; 
-  discrete Modelica.Units.SI.Energy E_el_produced_last_sample(start = 0.0) "Electricity production for previous interval" annotation(HideResult); 
-  discrete Modelica.Units.SI.Energy E_el_produced_kW_chunk(start = 0.0) "Electricity production for previous interval in kWh"; 
+  discrete .Modelica.Units.SI.Energy E_el_consumed_last_sample(start = 0.0) "Electricity consumption for previous intervall" annotation(HideResult); 
+  discrete .Modelica.Units.SI.Energy E_el_consumed_kW_chunk(start = 0.0) "Electricity consumption for previous interval in kWh"; 
+  discrete .Modelica.Units.SI.Energy E_el_produced_last_sample(start = 0.0) "Electricity production for previous interval" annotation(HideResult); 
+  discrete .Modelica.Units.SI.Energy E_el_produced_kW_chunk(start = 0.0) "Electricity production for previous interval in kWh"; 
   
-  discrete Modelica.Units.SI.Energy Q_heating_consumed_last_sample(start = 0.0) "Heating consumption for previous intervall" annotation(HideResult); 
-  discrete Modelica.Units.SI.Energy Q_heating_consumed_kW_chunk(start = 0.0) "Heating consumption for previous interval in kWh"; 
-  discrete Modelica.Units.SI.Energy Q_heating_produced_last_sample(start = 0.0) "Heating production for previous interval" annotation(HideResult); 
-  discrete Modelica.Units.SI.Energy Q_heating_produced_kW_chunk(start = 0.0) "Heating production for previous interval in kWh"; 
+  discrete .Modelica.Units.SI.Energy Q_heating_consumed_last_sample(start = 0.0) "Heating consumption for previous intervall" annotation(HideResult); 
+  discrete .Modelica.Units.SI.Energy Q_heating_consumed_kW_chunk(start = 0.0) "Heating consumption for previous interval in kWh"; 
+  discrete .Modelica.Units.SI.Energy Q_heating_produced_last_sample(start = 0.0) "Heating production for previous interval" annotation(HideResult); 
+  discrete .Modelica.Units.SI.Energy Q_heating_produced_kW_chunk(start = 0.0) "Heating production for previous interval in kWh"; 
 
-  discrete Modelica.Units.SI.Energy Q_cooling_consumed_last_sample(start = 0.0) "Cooling consumption for previous intervall" annotation(HideResult); 
-  discrete Modelica.Units.SI.Energy Q_cooling_consumed_kW_chunk(start = 0.0) "Cooling consumption for previous interval in kWh"; 
-  discrete Modelica.Units.SI.Energy Q_cooling_produced_last_sample(start = 0.0) "Cooling production for previous interval" annotation(HideResult); 
-  discrete Modelica.Units.SI.Energy Q_cooling_produced_kW_chunk(start = 0.0) "Cooling production for previous interval in kWh"; 
+  discrete .Modelica.Units.SI.Energy Q_cooling_consumed_last_sample(start = 0.0) "Cooling consumption for previous intervall" annotation(HideResult); 
+  discrete .Modelica.Units.SI.Energy Q_cooling_consumed_kW_chunk(start = 0.0) "Cooling consumption for previous interval in kWh"; 
+  discrete .Modelica.Units.SI.Energy Q_cooling_produced_last_sample(start = 0.0) "Cooling production for previous interval" annotation(HideResult); 
+  discrete .Modelica.Units.SI.Energy Q_cooling_produced_kW_chunk(start = 0.0) "Cooling production for previous interval in kWh"; 
   /* 
   [1]: "CO2-Emissionsfaktoren für fossile Brennstoffe", Climate Change 27/2016, Umwelt Bundesamt.
   [2]: https://gammel.de/de/lexikon/Primaerenergiefaktor/5135 
@@ -114,20 +113,20 @@ algorithm
 /* Energy sampling as asked for */
 when sample(Esample, Esample) then
   E_el_consumed_last_sample := summary.E_el_consumed;
-  E_el_consumed_kW_chunk := Modelica.Units.Conversions.to_kWh(summary.E_el_consumed - pre(E_el_consumed_last_sample)); 
+  E_el_consumed_kW_chunk := .Modelica.Units.Conversions.to_kWh(summary.E_el_consumed - pre(E_el_consumed_last_sample)); 
   E_el_produced_last_sample := summary.E_el_produced;
-  E_el_produced_kW_chunk := Modelica.Units.Conversions.to_kWh(summary.E_el_produced- pre(E_el_produced_last_sample)); 
+  E_el_produced_kW_chunk := .Modelica.Units.Conversions.to_kWh(summary.E_el_produced- pre(E_el_produced_last_sample)); 
 
   Q_heating_consumed_last_sample := summary.Q_heating_consumed;
-  Q_heating_consumed_kW_chunk := Modelica.Units.Conversions.to_kWh(summary.Q_heating_consumed - pre(Q_heating_consumed_last_sample)); 
+  Q_heating_consumed_kW_chunk := .Modelica.Units.Conversions.to_kWh(summary.Q_heating_consumed - pre(Q_heating_consumed_last_sample)); 
   Q_heating_produced_last_sample := summary.Q_heating_produced;
-  Q_heating_produced_kW_chunk := Modelica.Units.Conversions.to_kWh(summary.Q_heating_produced- pre(Q_heating_produced_last_sample)); 
+  Q_heating_produced_kW_chunk := .Modelica.Units.Conversions.to_kWh(summary.Q_heating_produced- pre(Q_heating_produced_last_sample)); 
 
 
   Q_cooling_consumed_last_sample := summary.Q_cooling_consumed;
-  Q_cooling_consumed_kW_chunk := Modelica.Units.Conversions.to_kWh(summary.Q_cooling_consumed - pre(Q_cooling_consumed_last_sample)); 
+  Q_cooling_consumed_kW_chunk := .Modelica.Units.Conversions.to_kWh(summary.Q_cooling_consumed - pre(Q_cooling_consumed_last_sample)); 
   Q_cooling_produced_last_sample := summary.Q_heating_produced;
-  Q_cooling_produced_kW_chunk := Modelica.Units.Conversions.to_kWh(summary.Q_cooling_produced- pre(Q_cooling_produced_last_sample)); 
+  Q_cooling_produced_kW_chunk := .Modelica.Units.Conversions.to_kWh(summary.Q_cooling_produced- pre(Q_cooling_produced_last_sample)); 
 
 end when;
 equation
@@ -158,9 +157,9 @@ equation
 
   annotation (defaultComponentName="energyStats", defaultComponentPrefixes="inner",
     Documentation(info="<html>
-<p>This is an inner/outer energy statistics model. </p>
+<p>This is an inner/outer energy statistics model. This model has been udated by Hubertus Tummescheit, MBI LLC, to include integrated energy statics in bins of a user-parameterized time, e.g. hourly if setting the parameter Esample to 3600.&nbsp;</p>
 <p>For more information see <a href=\"modelica://HVACLib.Basics.EnergyStatisticsModel.Information\">HVACLib.Basics.EnergyStatisticsModel.Information</a>.</p>
-<p><img src=\"modelica://HVACLib/Resources/Images/Copyright.png\"/></p>
+<p><img src=\"modelica://HVACLib/Resources/Images/Copyright.png\"></p>
 </html>"));
 
 end EnergyStats;

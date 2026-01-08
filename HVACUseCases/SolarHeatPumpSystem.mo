@@ -65,7 +65,7 @@ model SolarHeatPumpSystem
     Placement(transformation(extent = {{122, 10}, {102, 30}})));
   .Modelica.Blocks.Continuous.FirstOrder firstOrder(T = 60, initType = .Modelica.Blocks.Types.Init.InitialOutput, y_start = flow_off.k) annotation (
     Placement(transformation(extent = {{62, -72}, {42, -52}})));
-    inner .HVACUseCases.EnergyStats energyStats(Esample = 3600.0 * 24) annotation(Placement(transformation(extent = {{-126.0,114.0},{-106.0,134.0}},origin = {0.0,0.0},rotation = 0.0)));
+    inner .HVACAddOn.EnergyStats energyStats(Esample = 3600.0 * 24) annotation(Placement(transformation(extent = {{-126.0,114.0},{-106.0,134.0}},origin = {0.0,0.0},rotation = 0.0)));
 equation
   connect(flowSplit.flowPort_out_a, heatStore.flowPort_in_HX_top) annotation (
     Line(points = {{-92, 34}, {-92, 44}, {-138, 44}, {-138, -13}, {-142, -13}}, color = {37, 83, 157}, thickness = 0.5));

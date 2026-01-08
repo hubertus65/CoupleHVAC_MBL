@@ -68,6 +68,13 @@
       "name": "HVACUseCases",
       "defaultDisabled": false,
       "id": "e0dc79c9a66945cbbd576af52e3b1fbe"
+    },
+    {
+      "relpath": "HVACAddOn",
+      "contentType": "MODELICA",
+      "name": "HVACAddOn",
+      "defaultDisabled": false,
+      "id": "5ed5da60853e46bb9e934be06efa371a"
     }
   ],
   "executionOptions": []
