@@ -3,12 +3,12 @@
   "format": "1.0.0",
   "dependencies": [
     {
-      "name": "Modelica",
-      "versionSpecifier": "4.0.0"
-    },
-    {
       "name": "Buildings",
       "versionSpecifier": "12.1.1+build.804162"
+    },
+    {
+      "name": "Modelica",
+      "versionSpecifier": "4.1.0"
     }
   ],
   "content": [
