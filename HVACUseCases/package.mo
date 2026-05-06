@@ -1,2 +1,2 @@
 package HVACUseCases     extends .Modelica.Icons.Package;
-    annotation(uses(Modelica(version = "4.1.0"),HVACLib(version = "3.6.0"),HumanComfortLib(version = "2.21.0"),Buildings(version = "12.1.1")));end HVACUseCases;
+    annotation(uses(Modelica(version = "4.1.0"),HVACLib(version = "3.6.0"),HumanComfortLib(version = "2.21.0"),Buildings(version = "13.0.0")));end HVACUseCases;
